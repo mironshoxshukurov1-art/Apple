@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apple Style Mega Menu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      #mega-menu {
+        transition: height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .nav-item:hover {
+        color: black;
+      }
+    </style>
+  </head>
+
+  <body class="bg-gray-100">
+    <header
+      class="fixed top-0 left-0 w-full h-[48px] bg-white/90 backdrop-blur-md z-50 flex items-center justify-center border-b border-gray-200"
+    >
+      <div class="max-w-[1024px] w-full flex items-center justify-between px-4">
+        <a href="#" class="transition-opacity hover:opacity-80">
+          <svg
+            height="18"
+            viewBox="0 0 384 512"
+            fill="#1d1d1f"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"
+            />
+          </svg>
+        </a>
+
+        <nav>
+          <ul
+            class="flex items-center gap-[40px] text-[12px] font-normal text-[#1d1d1f]/80"
+          >
+            <li
+              class="transition-colors cursor-pointer nav-item"
+              data-menu="store"
+            >
+              Store
+            </li>
+            <li
+              class="transition-colors cursor-pointer nav-item"
+              data-menu="mac"
+            >
+              Mac
+            </li>
+            <li
+              class="transition-colors cursor-pointer nav-item"
+              data-menu="ipad"
+            >
+              iPad
+            </li>
+            <li
+              class="transition-colors cursor-pointer nav-item"
+              data-menu="iphone"
+            >
+              iPhone
+            </li>
+            <li
+              class="transition-colors cursor-pointer nav-item"
+              data-menu="watch"
+            >
+              Watch
+            </li>
+            <li
+              class="transition-colors cursor-pointer nav-item"
+              data-menu="vision"
+            >
+              Vision
+            </li>
+            <li
+              class="transition-colors cursor-pointer nav-item"
+              data-menu="support"
+            >
+              Support
+            </li>
+          </ul>
+        </nav>
+
+        <div class="flex items-center gap-[25px] text-[#1d1d1f]/80">
+          <button class="transition-colors hover:text-black">
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 18 18"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M16.8 15.7L13.1 12C14 10.8 14.6 9.2 14.6 7.5C14.6 3.6 11.5 0.5 7.6 0.5C3.7 0.5 0.5 3.6 0.5 7.5C0.5 11.4 3.7 14.5 7.6 14.5C9.2 14.5 10.7 14 11.9 13.1L15.6 16.8C15.8 17 16.1 17.1 16.3 17.1C16.5 17.1 16.8 17 17 16.8C17.3 16.5 17.3 16 17 15.7L16.8 15.7ZM2 7.5C2 4.4 4.5 1.9 7.6 1.9C10.7 1.9 13.2 4.4 13.2 7.5C13.2 10.6 10.7 13.1 7.6 13.1C4.5 13.1 2 10.6 2 7.5Z"
+                fill="currentColor"
+              />
+            </svg>
+          </button>
+
+          <button class="transition-colors hover:text-black">
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 17 18"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M14.5 5.5H12.6C12.3 2.7 10.1 0.5 7.5 0.5C4.9 0.5 2.7 2.7 2.4 5.5H0.5V15.5C0.5 16.6 1.4 17.5 2.5 17.5H12.5C13.6 17.5 14.5 16.6 14.5 15.5V5.5ZM7.5 1.9C9.2 1.9 10.7 3.4 11 5.5H4C4.3 3.4 5.8 1.9 7.5 1.9ZM13.1 15.5C13.1 15.8 12.8 16.1 12.5 16.1H2.5C2.2 16.1 1.9 15.8 1.9 15.5V6.9H13.1V15.5Z"
+                fill="currentColor"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div
+      id="mega-menu"
+      class="fixed top-[48px] left-0 w-full bg-[#f5f5f7] z-40 overflow-hidden h-0 border-b border-gray-200"
+    >
+      <div
+        id="menu-content"
+        class="max-w-[1024px] mx-auto py-12 px-10 grid grid-cols-12 gap-4 opacity-0 transition-opacity duration-300"
+      ></div>
+    </div>
+
+    <div
+      id="overlay"
+      class="fixed inset-0 z-30 transition-opacity duration-500 opacity-0 pointer-events-none bg-black/20 backdrop-blur-sm"
+    ></div>
+
+    <main class="mt-[100px] text-center px-4">
+      <h1 class="text-5xl font-bold">Wrapping up this special season.</h1>
+      <h1 class="text-4xl mt-[40px] font-bold">
+        Welcome to <span id="typed2" class="text-blue-700"></span>
+      </h1>
+
+      <div class="grid grid-cols-4">
+        <div
+          class="flex items-center min-h-screen bg-[#F5L5F7] p-6 font-sans antialiased"
+        >
+          <div
+            class="group w-80 bg-white rounded-[24px] shadow-sm hover:shadow-xl transition-all duration-500 ease-out border border-gray-100 overflow-hidden relative"
+          >
+            <div
+              class="relative h-64 flex items-center justify-center bg-[#fafafa] p-8 overflow-hidden"
+            >
+              <img
+                src="./imgs/1761565700OrER3AtsyZov.webp"
+                alt="iPhone 17 Pro Max"
+                class="h-[230px] object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out"
+              />
+            </div>
+
+            <div class="p-6">
+              <h3
+                class="text-[17px] font-semibold text-[#1d1d1f] mb-1 leading-snug tracking-tight"
+              >
+                iPhone 17 Pro Max
+              </h3>
+
+              <div class="flex items-baseline gap-2 mb-6">
+                <span class="text-[22px] font-bold text-[#1d1d1f] price"
+                  >18 151 000 сум
+                </span>
+              </div>
+
+              <div
+                class="flex items-center bg-[#f5f5f7] rounded-full p-1 border border-gray-100 justify-between"
+              >
+                <button
+                  class="flex items-center justify-center w-8 h-8 text-gray-500 transition-colors minus hover:text-black"
+                >
+                  −
+                </button>
+                <span
+                  class="w-6 text-xs font-bold text-center text-gray-800 num"
+                  >0</span
+                >
+                <button
+                  class="flex items-center justify-center w-8 h-8 text-gray-500 transition-colors plus hover:text-black"
+                >
+                  +
+                </button>
+              </div>
+
+              <div
+                class="mt-[30px] max-w-[390px] rounded-xl h-[50px] bg-slate-400 flex items-center justify-center"
+              >
+                <span class="all_price">0 sum</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="flex items-center min-h-screen bg-[#F5L5F7] p-6 font-sans antialiased"
+        >
+          <div
+            class="group w-80 bg-white rounded-[24px] shadow-sm hover:shadow-xl transition-all duration-500 ease-out border border-gray-100 overflow-hidden relative"
+          >
+            <div
+              class="relative h-64 flex items-center justify-center bg-[#fafafa] p-8 overflow-hidden"
+            >
+              <img
+                src="./imgs/1761565799mRESjU5Lbxhg.webp"
+                alt="iPhone 17 Pro Max"
+                class="h-[230px] object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out"
+              />
+            </div>
+
+            <div class="p-6">
+              <h3
+                class="text-[17px] font-semibold text-[#1d1d1f] mb-1 leading-snug tracking-tight"
+              >
+                iPhone 17 Pro Max
+              </h3>
+
+              <div class="flex items-baseline gap-2 mb-6">
+                <span class="text-[22px] font-bold text-[#1d1d1f] price"
+                  >14 151 000 сум
+                </span>
+              </div>
+
+              <div
+                class="flex items-center bg-[#f5f5f7] rounded-full p-1 border border-gray-100 justify-between"
+              >
+                <button
+                  class="flex items-center justify-center w-8 h-8 text-gray-500 transition-colors minus hover:text-black"
+                >
+                  −
+                </button>
+                <span
+                  class="w-6 text-xs font-bold text-center text-gray-800 num"
+                  >0</span
+                >
+                <button
+                  class="flex items-center justify-center w-8 h-8 text-gray-500 transition-colors plus hover:text-black"
+                >
+                  +
+                </button>
+              </div>
+
+              <div
+                class="mt-[30px] max-w-[390px] rounded-xl h-[50px] bg-slate-400 flex items-center justify-center"
+              >
+                <span class="all_price">0 sum</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="flex items-center min-h-screen bg-[#F5L5F7] p-6 font-sans antialiased"
+        >
+          <div
+            class="group w-80 bg-white rounded-[24px] shadow-sm hover:shadow-xl transition-all duration-500 ease-out border border-gray-100 overflow-hidden relative"
+          >
+            <div
+              class="relative h-64 flex items-center justify-center bg-[#fafafa] p-8 overflow-hidden"
+            >
+              <img
+                src="./imgs/1718106034PfFa0ZfUUMPO.webp"
+                alt="iPhone 17 Pro Max"
+                class="h-[230px] object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out"
+              />
+            </div>
+
+            <div class="p-6">
+              <h3
+                class="text-[17px] font-semibold text-[#1d1d1f] mb-1 leading-snug tracking-tight"
+              >
+                iPhone 17 Pro Max
+              </h3>
+
+              <div class="flex items-baseline gap-2 mb-6">
+                <span class="text-[22px] font-bold text-[#1d1d1f] price"
+                  >12 151 000 сум
+                </span>
+              </div>
+
+              <div
+                class="flex items-center bg-[#f5f5f7] rounded-full p-1 border border-gray-100 justify-between"
+              >
+                <button
+                  class="flex items-center justify-center w-8 h-8 text-gray-500 transition-colors minus hover:text-black"
+                >
+                  −
+                </button>
+                <span
+                  class="w-6 text-xs font-bold text-center text-gray-800 num"
+                  >0</span
+                >
+                <button
+                  class="flex items-center justify-center w-8 h-8 text-gray-500 transition-colors plus hover:text-black"
+                >
+                  +
+                </button>
+              </div>
+
+              <div
+                class="mt-[30px] max-w-[390px] rounded-xl h-[50px] bg-slate-400 flex items-center justify-center"
+              >
+                <span class="all_price">0 sum</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="flex items-center min-h-screen bg-[#F5L5F7] p-6 font-sans antialiased"
+        >
+          <div
+            class="group w-80 bg-white rounded-[24px] shadow-sm hover:shadow-xl transition-all duration-500 ease-out border border-gray-100 overflow-hidden relative"
+          >
+            <div
+              class="relative h-64 flex items-center justify-center bg-[#fafafa] p-8 overflow-hidden"
+            >
+              <img
+                src="./imgs/20241128100212_0_ab9eea.webp"
+                alt="iPhone 17 Pro Max"
+                class="h-[230px] object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out"
+              />
+            </div>
+
+            <div class="p-6">
+              <h3
+                class="text-[17px] font-semibold text-[#1d1d1f] mb-1 leading-snug tracking-tight"
+              >
+                iPhone 17 Pro Max
+              </h3>
+
+              <div class="flex items-baseline gap-2 mb-6">
+                <span class="text-[22px] font-bold text-[#1d1d1f] price"
+                  >10 000 00 сум
+                </span>
+              </div>
+
+              <div
+                class="flex items-center bg-[#f5f5f7] rounded-full p-1 border border-gray-100 justify-between"
+              >
+                <button
+                  class="flex items-center justify-center w-8 h-8 text-gray-500 transition-colors minus hover:text-black"
+                >
+                  −
+                </button>
+                <span
+                  class="w-6 text-xs font-bold text-center text-gray-800 num"
+                  >0</span
+                >
+                <button
+                  class="flex items-center justify-center w-8 h-8 text-gray-500 transition-colors plus hover:text-black"
+                >
+                  +
+                </button>
+              </div>
+
+              <div
+                class="mt-[30px] max-w-[390px] rounded-xl h-[50px] bg-slate-400 flex items-center justify-center"
+              >
+                <span class="all_price">0 sum</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <button
+          class="open bg-gradient-to-br from-green-500 to-green-700 text-white font-bold py-4 px-8 rounded-lg shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all duration-300 transform uppercase tracking-wide text-lg min-w-[220px]"
+        >
+          $total price
+        </button>
+      </div>
+    </main>
+
+    <div
+      class="fixed top-0 left-0 w-full h-screen bg-black/80 z-[100] flex items-center justify-center transition-all menu top-[-100%]"
+    >
+      <div class="p-5 bg-white w-[500px] rounded-xl relative">
+        <h2>Mahsulotlar</h2>
+        <p class="my-10 text-center">
+          Hali Xarid <br />
+          Qilmagansiz
+        </p>
+        <button class="absolute text-2xl cursor-pointer right-5 top-4 close">
+          &times;
+        </button>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+
+    <script src="./javascript/app.js"></script>
+  </body>
+</html>
